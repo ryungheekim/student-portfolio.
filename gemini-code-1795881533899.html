@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김령희 (RYUNGHEE KIM) | 회계·재무 포트폴리오</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f7f7;
+      --bg-tertiary: #efefef;
+      --text-primary: #000000;
+      --text-secondary: #333333;
+      --text-muted: #666666;
+      --border-strong: #000000;
+      --border-light: #d4d4d4;
+      --accent-black: #000000;
+      --accent-white: #ffffff;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 상단 고지 배너 */
+    .notice-banner {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+      font-size: 0.82rem;
+      padding: 10px 20px;
+      text-align: center;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .notice-banner strong {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 헤더 & 내비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--bg-primary);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      border-bottom-color: var(--border-strong);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--accent-black);
+    }
+
+    /* 모바일 드로어 메뉴 */
+    .mobile-menu {
+      display: none;
+      background-color: var(--bg-primary);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 16px 24px 24px;
+    }
+
+    .mobile-menu.is-open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 8px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* 공통 컨테이너 & 섹션 */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-eng {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* 상태 표기 배지 */
+    .status-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      vertical-align: middle;
+      margin-left: 6px;
+      line-height: 1.35;
+    }
+
+    .status-tag.confirmed {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    .status-tag.uncertain {
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-style: dashed;
+    }
+
+    .status-tag.fictional {
+      background-color: var(--bg-primary);
+      color: var(--text-muted);
+      border-color: var(--text-muted);
+    }
+
+    /* 소개 (Hero / About) 섹션 */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+      padding: 18px;
+      background-color: var(--bg-secondary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .meta-item {
+      font-size: 0.88rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-primary:hover {
+      background-color: #262626;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background-color: var(--accent-white);
+      color: var(--accent-black);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    /* 소개 영역 우측 일러스트 컨테이너 (.scene-motion) */
+    .hero-visual-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      perspective: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-motion {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-secondary);
+      border: 1.5px solid var(--border-strong);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .scene-motion svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .motion-controls {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .motion-toggle-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .motion-toggle-btn:hover {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    /* 프로젝트 그리드 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-top {
+      margin-bottom: 20px;
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .tag-list li {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .project-detail-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--accent-white);
+      color: var(--accent-black);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .project-detail-btn:hover {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    /* 역량 (Competencies) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-box {
+      border: 1.5px solid var(--border-strong);
+      padding: 24px;
+      background-color: var(--bg-primary);
+    }
+
+    .skill-box-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-list li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+      word-break: keep-all;
+    }
+
+    .skill-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-black);
+    }
+
+    /* 활동 기록 (Timeline / Activities) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-strong);
+      padding: 22px 24px;
+      background-color: var(--bg-primary);
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+    }
+
+    .timeline-period {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .timeline-org {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .timeline-role {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    /* 연락처 (Contact) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+    }
+
+    .contact-info-box {
+      border: 1.5px solid var(--border-strong);
+      padding: 28px;
+      background-color: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-email-row {
+      margin: 20px 0;
+      padding: 14px;
+      background-color: var(--bg-primary);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-email-text {
+      font-size: 1rem;
+      font-weight: 800;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-height: 1.2em;
+    }
+
+    .contact-form {
+      border: 1.5px solid var(--border-strong);
+      padding: 28px;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-height: 1.2em;
+    }
+
+    /* 푸터 */
+    footer {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+      padding: 36px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .footer-disclaimer {
+      color: #d4d4d4;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* 상세보기 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-strong);
+      max-width: 680px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      margin: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      padding: 6px 12px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      background-color: var(--accent-white);
+      color: var(--accent-black);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      word-break: keep-all;
+    }
+
+    .modal-section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-footer-note {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 반응형 (태블릿 및 모바일) */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-visual-wrapper {
+        align-items: center;
+        overflow: hidden;
+        padding: 8px 0;
+      }
+
+      .scene-motion,
+      .motion-controls {
+        max-width: 100%;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero-title {
+        font-size: 1.85rem;
+      }
+
+      .hero-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 가상 이력 및 사실 구분 고지 배너 -->
+  <div class="notice-banner" role="region" aria-label="포트폴리오 안내">
+    <strong>[안내 및 면책 고지]</strong> 본 포트폴리오에 기재된 <strong>경영정보론 수업(IoT 발표 및 본 웹 사이트 제작)</strong> 외의 프로젝트·인턴십·직무 사례는 <strong>가상 설정</strong>이며, 자격증 및 향후 계획은 확정/미확정 여부가 별도 표기되어 있습니다.
+  </div>
+
+  <!-- 헤더 및 내비게이션 -->
+  <header>
+    <div class="nav-container">
+      <a href="#about" class="brand">
+        <span class="brand-name">RYUNGHEE KIM</span>
+        <span class="brand-sub">CATHOLIC UNIV. ACCOUNTING</span>
+      </a>
+
+      <nav aria-label="주요 메뉴">
+        <ul class="nav-links">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#skills">역량</a></li>
+          <li><a href="#activities">활동 기록</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#about" class="mobile-nav-link">소개</a></li>
+        <li><a href="#projects" class="mobile-nav-link">프로젝트</a></li>
+        <li><a href="#skills" class="mobile-nav-link">역량</a></li>
+        <li><a href="#activities" class="mobile-nav-link">활동 기록</a></li>
+        <li><a href="#contact" class="mobile-nav-link">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 소개 섹션 -->
+    <section id="about">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker">지원 목표: 삼일회계법인 (PwC Korea) <span class="status-tag fictional">가상 지원 포트폴리오</span></span>
+          <h1 class="hero-title">원리의 구조화로 신뢰를 설계하는<br />회계학도 김령희입니다.</h1>
+          <p class="hero-lead">
+            가톨릭대학교 회계학과에서 재무회계와 세무, 경영정보시스템의 원리를 깊이 있게 탐구하고 있습니다. 단순한 수치 암기가 아닌 거래의 경제적 실질과 기준서의 논리 구조를 체계화하여, 감사·자문 현장에서 명확한 근거로 소통하는 회계 전문가를 지향합니다.
+          </p>
+
+          <div class="hero-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">성명 / 영문명</span>
+              <span class="meta-value">김령희 (RYUNGHEE KIM)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">소속 전공</span>
+              <span class="meta-value">가톨릭대학교 회계학과</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">자격증 목표</span>
+              <span class="meta-value">재경관리사 (2026.12 취득 목표) <span class="status-tag confirmed">확정 예정</span></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">예정 인턴십 / 수험</span>
+              <span class="meta-value">NSMK 인턴 (2027.01-02) <span class="status-tag confirmed">확정 예정</span></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">핵심 프로젝트 보기</a>
+            <a href="#contact" class="btn-secondary">연락처 및 문의</a>
+          </div>
+        </div>
+
+        <!-- 입체 인라인 SVG 일러스트 (.scene-motion) -->
+        <div class="hero-visual-wrapper">
+          <div class="scene-motion" id="sceneMotion" aria-label="재무 원장 및 구조화 분석 일러스트">
+            <svg viewBox="0 0 420 340" role="img" aria-labelledby="svgTitle svgDesc">
+              <title id="svgTitle">회계 원리 구조화 및 재무 데이터 검증 일러스트</title>
+              <desc id="svgDesc">입체 그림자가 적용된 재무 원장 시트, 막대 차트 카드, 구조화 돋보기 아이콘이 조화된 무채색 인라인 SVG 그래픽</desc>
+              <defs>
+                <!-- 부드러운 입체 그림자 필터 -->
+                <filter id="softShadow" x="-15%" y="-15%" width="135%" height="135%">
+                  <feDropShadow dx="6" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.14" />
+                </filter>
+                <filter id="deepShadow" x="-20%" y="-20%" width="145%" height="145%">
+                  <feDropShadow dx="10" dy="12" stdDeviation="8" flood-color="#000000" flood-opacity="0.2" />
+                </filter>
+                <linearGradient id="sheetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#ececec" />
+                </linearGradient>
+                <linearGradient id="darkCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#262626" />
+                  <stop offset="100%" stop-color="#080808" />
+                </linearGradient>
+                <linearGradient id="midGrayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e2e2e2" />
+                  <stop offset="100%" stop-color="#cccccc" />
+                </linearGradient>
+              </defs>
+
+              <!-- 배경 그리드 패턴 포인트 -->
+              <rect x="18" y="18" width="384" height="304" rx="8" fill="#f3f3f3" stroke="#d8d8d8" stroke-width="1" />
+              <line x1="18" y1="78" x2="402" y2="78" stroke="#e4e4e4" stroke-width="1" />
+              <line x1="18" y1="138" x2="402" y2="138" stroke="#e4e4e4" stroke-width="1" />
+              <line x1="18" y1="198" x2="402" y2="198" stroke="#e4e4e4" stroke-width="1" />
+              <line x1="18" y1="258" x2="402" y2="258" stroke="#e4e4e4" stroke-width="1" />
+
+              <!-- 뒤쪽 입체 카드: 재무제표 원장 시트 -->
+              <g filter="url(#softShadow)">
+                <rect x="48" y="42" width="220" height="230" rx="6" fill="url(#sheetGrad)" stroke="#111111" stroke-width="1.8" />
+                <!-- 상단 헤더 바 -->
+                <rect x="48" y="42" width="220" height="30" rx="6" fill="#1a1a1a" />
+                <rect x="48" y="60" width="220" height="12" fill="#1a1a1a" />
+                <circle cx="64" cy="57" r="4" fill="#ffffff" />
+                <circle cx="77" cy="57" r="4" fill="#999999" />
+                <circle cx="90" cy="57" r="4" fill="#666666" />
+                <text x="110" y="61" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">LEDGER &amp; STRUCTURE</text>
+
+                <!-- 원장 행 라인 -->
+                <rect x="66" y="88" width="76" height="8" rx="2" fill="#222222" />
+                <rect x="154" y="88" width="94" height="8" rx="2" fill="#bdbdbd" />
+
+                <rect x="66" y="108" width="54" height="7" rx="2" fill="#777777" />
+                <rect x="132" y="108" width="116" height="7" rx="2" fill="#d4d4d4" />
+
+                <rect x="66" y="126" width="88" height="7" rx="2" fill="#444444" />
+                <rect x="166" y="126" width="82" height="7" rx="2" fill="#d4d4d4" />
+
+                <line x1="66" y1="148" x2="248" y2="148" stroke="#111111" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                <!-- 하단 막대 지표 -->
+                <rect x="68" y="206" width="22" height="44" rx="2" fill="#cccccc" stroke="#111111" stroke-width="1.2" />
+                <rect x="102" y="186" width="22" height="64" rx="2" fill="#8c8c8c" stroke="#111111" stroke-width="1.2" />
+                <rect x="136" y="168" width="22" height="82" rx="2" fill="#222222" stroke="#111111" stroke-width="1.2" />
+                <rect x="170" y="194" width="22" height="56" rx="2" fill="#a6a6a6" stroke="#111111" stroke-width="1.2" />
+                <line x1="62" y1="250" x2="204" y2="250" stroke="#111111" stroke-width="1.6" />
+              </g>
+
+              <!-- 우측 상단 떠 있는 다크 요약 카드 -->
+              <g filter="url(#deepShadow)">
+                <rect x="228" y="64" width="152" height="96" rx="6" fill="url(#darkCardGrad)" stroke="#000000" stroke-width="1.5" />
+                <text x="244" y="88" fill="#bdbdbd" font-size="9" font-weight="700" letter-spacing="0.08em" font-family="sans-serif">AUDIT LOGIC</text>
+                <text x="244" y="112" fill="#ffffff" font-size="16" font-weight="800" font-family="sans-serif">K-IFRS / MIS</text>
+                <rect x="244" y="126" width="118" height="6" rx="3" fill="#4d4d4d" />
+                <rect x="244" y="126" width="88" height="6" rx="3" fill="#ffffff" />
+                <text x="244" y="146" fill="#d9d9d9" font-size="9" font-family="sans-serif">검증 완료 · 구조화 100%</text>
+              </g>
+
+              <!-- 우측 하단 입체 검증 렌즈 & 체크 배지 -->
+              <g filter="url(#deepShadow)">
+                <circle cx="292" cy="232" r="52" fill="url(#midGrayGrad)" stroke="#111111" stroke-width="2" />
+                <circle cx="292" cy="232" r="39" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+                <!-- 체크 마크 -->
+                <polyline points="275,232 287,244 311,219" fill="none" stroke="#000000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- 돋보기 손잡이 -->
+                <rect x="331" y="264" width="44" height="12" rx="6" transform="rotate(42 331 264)" fill="#111111" />
+              </g>
+            </svg>
+          </div>
+          <div class="motion-controls">
+            <button type="button" class="motion-toggle-btn" id="motionToggleBtn" aria-pressed="false">움직임 끄기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 프로젝트 섹션 -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">핵심 프로젝트</h2>
+        <span class="section-eng">Selected Projects</span>
+      </div>
+
+      <div class="project-grid">
+        <!-- 프로젝트 1: 실제 경영정보론 수업 (IoT 발표 + 웹 사이트 제작) -->
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-category">
+              <span>가톨릭대학교 경영정보론</span>
+              <span class="status-tag">실제 수업 이력</span>
+            </div>
+            <h3 class="project-title">LG ThinQ IoT 기반 프로세스 분석 및 포트폴리오 웹 시스템 구현</h3>
+            <p class="project-summary">
+              경영정보론 수업에서 LG ThinQ IoT 생태계의 데이터 흐름과 고객 가치 창출 구조를 발표했으며, 배운 웹 구조화 원리를 적용해 본 포트폴리오 사이트를 직접 설계·구현했습니다.
+            </p>
+            <ul class="tag-list">
+              <li>경영정보시스템(MIS)</li>
+              <li>LG ThinQ IoT 발표</li>
+              <li>HTML/CSS/JS 웹 제작</li>
+            </ul>
+          </div>
+          <button type="button" class="project-detail-btn" data-project="0">상세보기</button>
+        </article>
+
+        <!-- 프로젝트 2: 가상 프로젝트 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-category">
+              <span>가상 회계감사 케이스 스터디</span>
+              <span class="status-tag fictional">가상 프로젝트</span>
+            </div>
+            <h3 class="project-title">제조업 매출채권 대손충당금 추정 및 K-IFRS 제1109호 검증 시뮬레이션</h3>
+            <p class="project-summary">
+              가상의 중견 제조기업 재무 데이터를 바탕으로 연령분석표 재계산, 기대신용손실(ECL) 모형 적정성 검토 및 감사조서 초안을 구조화한 가상 프로젝트입니다.
+            </p>
+            <ul class="tag-list">
+              <li>K-IFRS 제1109호</li>
+              <li>대손충당금 검증</li>
+              <li>감사조서 구조화</li>
+            </ul>
+          </div>
+          <button type="button" class="project-detail-btn" data-project="1">상세보기</button>
+        </article>
+
+        <!-- 프로젝트 3: 가상 프로젝트 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div class="project-category">
+              <span>가상 재무결산 자동화</span>
+              <span class="status-tag fictional">가상 프로젝트</span>
+            </div>
+            <h3 class="project-title">원가·매입채무 월차 결산 대사(Reconciliation) 체크리스트 및 오류 탐지 모델</h3>
+            <p class="project-summary">
+              산업용 가스·소재 유통 기업의 월말 결산 시나리오를 가정하여, 매입원장과 세금계산서 데이터 간의 불일치 항목을 사전 필터링하는 대사 프로세스를 설계했습니다.
+            </p>
+            <ul class="tag-list">
+              <li>월차 결산 대사</li>
+              <li>원가·매입 검증</li>
+              <li>내부통제 체크리스트</li>
+            </ul>
+          </div>
+          <button type="button" class="project-detail-btn" data-project="2">상세보기</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 역량 섹션 -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">핵심 역량</h2>
+        <span class="section-eng">Core Competencies</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3 class="skill-box-title">회계·세무 이론 및 구조화 학습</h3>
+          <ul class="skill-list">
+            <li>재무회계 핵심 계정(금융상품, 사채, 유효이자율법, 수익인식 등)의 기준서 논리 체계화</li>
+            <li>단편적 문제 풀이 암기를 지양하고 거래 흐름도와 비교 표를 통한 원리 중심 정리</li>
+            <li>재경관리사 자격 취득 준비(2026년 12월 목표 <span class="status-tag confirmed">확정 예정</span>)를 통한 재무·세무·원가관리회계 통합 복습</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3 class="skill-box-title">경영정보시스템(MIS) 및 디지털 실무 도구</h3>
+          <ul class="skill-list">
+            <li>경영정보론 수업을 통한 기업 정보시스템(IoT·데이터 연계) 분석 및 프레젠테이션 역량 <span class="status-tag">실제 수업</span></li>
+            <li>HTML, CSS, JavaScript 단일 파일 구조를 활용한 웹 인터페이스 직접 설계 및 구현 <span class="status-tag">실제 제작</span></li>
+            <li>재무 데이터 대사 및 조서 정리를 위한 스프레드시트 함수·표 구조화 능력</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 활동 기록 섹션 -->
+    <section id="activities">
+      <div class="section-header">
+        <h2 class="section-title">학업 및 활동 로드맵</h2>
+        <span class="section-eng">Education &amp; Roadmap</span>
+      </div>
+
+      <div class="timeline">
+        <!-- 실제 수업 활동 -->
+        <div class="timeline-item">
+          <div>
+            <span class="timeline-period">2026년 2학기</span>
+            <span class="timeline-org">가톨릭대학교 회계학과</span>
+          </div>
+          <div>
+            <h3 class="timeline-role">경영정보론 프로젝트 수행 (LG ThinQ IoT 발표 &amp; 포트폴리오 웹 구축) <span class="status-tag">실제 이력</span></h3>
+            <p class="timeline-desc">
+              스마트 가전 IoT 플랫폼(LG ThinQ)의 정보시스템 아키텍처와 비즈니스 가치를 분석하여 발표를 진행했으며, 수업에서 학습한 정보 구조화 개념을 확장해 직접 HTML/CSS/JS 기반 포트폴리오 웹 사이트를 제작했습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 확정 예정: 재경관리사 -->
+        <div class="timeline-item">
+          <div>
+            <span class="timeline-period">2026년 12월 목표</span>
+            <span class="timeline-org">삼일회계법인 주관 자격시험</span>
+          </div>
+          <div>
+            <h3 class="timeline-role">재경관리사 국가공인 자격 취득 추진 <span class="status-tag confirmed">확정 예정</span></h3>
+            <p class="timeline-desc">
+              재무회계, 세무회계, 원가관리회계 전 영역의 이론을 체계적으로 정리하며 2026년 12월 시험 응시 및 취득을 확정적으로 준비하고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 확정 예정: NSMK 인턴 -->
+        <div class="timeline-item">
+          <div>
+            <span class="timeline-period">2027년 1월 – 2월</span>
+            <span class="timeline-org">NSMK (Nippon Sanso Matheson Korea)</span>
+          </div>
+          <div>
+            <h3 class="timeline-role">재무·회계 부문 동계 인턴십 예정 <span class="status-tag confirmed">확정 예정</span> <span class="status-tag fictional">세부 직무 가상</span></h3>
+            <p class="timeline-desc">
+              2027년 1~2월 기간 중 NSMK에서 인턴으로 근무할 예정입니다. (전표 검증, 월차 결산 보조, 세금계산서 대사 등 세부 수행 업무 예시 표현은 포트폴리오 구성을 위한 가상 설정입니다.)
+            </p>
+          </div>
+        </div>
+
+        <!-- 불확실한 예정: CPA -->
+        <div class="timeline-item">
+          <div>
+            <span class="timeline-period">2027년 시작 예정</span>
+            <span class="timeline-org">공인회계사(CPA) 수험 준비</span>
+          </div>
+          <div>
+            <h3 class="timeline-role">공인회계사(CPA) 시험 본격 준비 착수 계획 <span class="status-tag uncertain">불확실한 예정 · 변동 가능</span></h3>
+            <p class="timeline-desc">
+              내년(2027년)부터 공인회계사 시험 준비를 본격적으로 시작할 계획입니다. 구체적인 휴학 시점, 수험 일정 및 응시 연도는 향후 학사 일정과 준비 상황에 따라 유동적으로 조정될 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 섹션 -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">연락처</h2>
+        <span class="section-eng">Contact</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-box">
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;">이메일 문의</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); word-break: keep-all;">
+              회계·재무 직무 관련 소통이나 포트폴리오에 대한 의견은 아래 이메일로 편하게 연락해 주세요.
+            </p>
+
+            <div class="contact-email-row">
+              <span class="contact-email-text" id="emailAddress">krh061203@gmail.com</span>
+              <button type="button" class="copy-btn" id="copyEmailBtn">이메일 복사</button>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+          </div>
+
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 16px;">
+            ※ 본 페이지의 삼일회계법인 지원 컨셉 및 일부 프로젝트·직무 기술은 포트폴리오 시연을 위한 가상 설정입니다.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="senderName">성함 / 소속</label>
+            <input type="text" id="senderName" name="senderName" placeholder="예: 홍길동 / OO회계법인" required />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail">회신받을 이메일</label>
+            <input type="email" id="senderEmail" name="senderEmail" placeholder="example@domain.com" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">문의 내용</label>
+            <textarea id="senderMessage" name="senderMessage" placeholder="메시지를 입력해 주세요." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">메시지 전송 (시뮬레이션)</button>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>김령희 (RYUNGHEE KIM)</strong> · 가톨릭대학교 회계학과 · krh061203@gmail.com</div>
+      <div class="footer-disclaimer">
+        [면책 및 사실 구분 표기] 본 포트폴리오 내 경영정보론 수업 활동(LG ThinQ IoT 발표 및 본 웹 사이트 제작)은 실제 이력이며, 재경관리사(2026.12 목표) 및 NSMK 인턴(2027.01-02 예정)은 확정 예정 사항, CPA 수험 시작(2027년 예정)은 향후 변동 가능한 미확정 계획입니다. 그 외 삼일회계법인 지원 설정 및 프로젝트 사례는 모두 가상으로 작성되었습니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 프로젝트 상세보기 모달 -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">프로젝트 상세</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="창 닫기">닫기 ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer-note" id="modalFootnote"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 모바일 메뉴 토글
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mobileMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+    });
+
+    mobileNavLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+      });
+    });
+
+    // 2. .scene-motion 인터랙티브 모션 엔진 (requestAnimationFrame 기반)
+    (function initSceneMotion() {
+      const sceneEl = document.getElementById("sceneMotion");
+      const toggleBtn = document.getElementById("motionToggleBtn");
+      if (!sceneEl || !toggleBtn) return;
+
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+      let isMotionEnabled = !reducedMotionQuery.matches;
+      let rafId = null;
+
+      // 목표값 및 현재 보간값
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+
+      let targetScrollY = 0;
+      let currentScrollY = 0;
+
+      function updateToggleButtonUI() {
+        toggleBtn.textContent = isMotionEnabled ? "움직임 끄기" : "움직임 켜기";
+        toggleBtn.setAttribute("aria-pressed", String(!isMotionEnabled));
+      }
+
+      function resetTransform() {
+        sceneEl.style.transform = "translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)";
+      }
+
+      // 스크롤에 따른 최대 20px 상단 이동 계산
+      function updateScrollTarget() {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const maxScrollRange = 500;
+        const ratio = Math.min(Math.max(scrollTop / maxScrollRange, 0), 1);
+        targetScrollY = -20 * ratio;
+      }
+
+      // PC 정밀 포인터 마우스 추적 (모바일 터치 제외)
+      function handlePointerMove(event) {
+        if (!isMotionEnabled || !finePointerQuery.matches) return;
+        const rect = sceneEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        // 중심 기준 -1 ~ +1 범위로 정규화
+        const normX = Math.max(-1, Math.min(1, (event.clientX - centerX) / (window.innerWidth * 0.45)));
+        const normY = Math.max(-1, Math.min(1, (event.clientY - centerY) / (window.innerHeight * 0.45)));
+
+        targetMouseX = normX;
+        targetMouseY = normY;
+      }
+
+      function handlePointerLeave() {
+        targetMouseX = 0;
+        targetMouseY = 0;
+      }
+
+      function animate(timestamp) {
+        if (!isMotionEnabled || document.hidden) {
+          rafId = null;
+          return;
+        }
+
+        // 약 7초(7000ms) 주기 위아래 ±5px 부유 계산
+        const floatPeriod = 7000;
+        const floatY = Math.sin((timestamp / floatPeriod) * Math.PI * 2) * 5;
+
+        // 부드러운 감쇠 보간 (lerp)
+        currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+        currentScrollY += (targetScrollY - currentScrollY) * 0.1;
+
+        const isDesktopPointer = finePointerQuery.matches;
+        // PC에서만 미세 이동(최대 ±8px) 및 최대 4도 기울기 제한
+        const moveX = isDesktopPointer ? currentMouseX * 8 : 0;
+        const moveY = floatY + currentScrollY + (isDesktopPointer ? currentMouseY * 6 : 0);
+        const rotateY = isDesktopPointer ? Math.max(-4, Math.min(4, currentMouseX * 4)) : 0;
+        const rotateX = isDesktopPointer ? Math.max(-4, Math.min(4, -currentMouseY * 4)) : 0;
+
+        sceneEl.style.transform =
+          "translate3d(" + moveX.toFixed(2) + "px, " + moveY.toFixed(2) + "px, 0px) " +
+          "rotateX(" + rotateX.toFixed(2) + "deg) " +
+          "rotateY(" + rotateY.toFixed(2) + "deg)";
+
+        rafId = window.requestAnimationFrame(animate);
+      }
+
+      function startLoop() {
+        if (rafId === null && isMotionEnabled && !document.hidden) {
+          updateScrollTarget();
+          rafId = window.requestAnimationFrame(animate);
+        }
+      }
+
+      function stopLoop(shouldReset) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (shouldReset) {
+          targetMouseX = 0;
+          targetMouseY = 0;
+          currentMouseX = 0;
+          currentMouseY = 0;
+          currentScrollY = 0;
+          resetTransform();
+        }
+      }
+
+      // 사용자 수동 토글 버튼
+      toggleBtn.addEventListener("click", function () {
+        isMotionEnabled = !isMotionEnabled;
+        updateToggleButtonUI();
+        if (isMotionEnabled) {
+          startLoop();
+        } else {
+          stopLoop(true);
+        }
+      });
+
+      // OS 환경설정(prefers-reduced-motion) 변경 대응
+      reducedMotionQuery.addEventListener("change", function (event) {
+        isMotionEnabled = !event.matches;
+        updateToggleButtonUI();
+        if (isMotionEnabled) {
+          startLoop();
+        } else {
+          stopLoop(true);
+        }
+      });
+
+      // 숨겨진 탭에서는 애니메이션 일시정지, 복귀 시 재개
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopLoop(false);
+        } else if (isMotionEnabled) {
+          startLoop();
+        }
+      });
+
+      window.addEventListener("scroll", updateScrollTarget, { passive: true });
+      window.addEventListener("mousemove", handlePointerMove, { passive: true });
+      document.addEventListener("mouseleave", handlePointerLeave);
+
+      updateToggleButtonUI();
+      if (isMotionEnabled) {
+        startLoop();
+      } else {
+        resetTransform();
+      }
+    })();
+
+    // 3. 프로젝트 상세 데이터 및 모달 제어
+    const projectDetails = [
+      {
+        title: "LG ThinQ IoT 기반 프로세스 분석 및 포트폴리오 웹 시스템 구현 [실제 수업 이력]",
+        overview: "가톨릭대학교 회계학과 전공·교양 연계 과정인 경영정보론 수업에서 수행한 실제 프로젝트로, 기업의 IoT 정보시스템 사례 분석 발표와 웹 기반 포트폴리오 직접 구축을 결합했습니다.",
+        tasks: [
+          "LG ThinQ IoT 플랫폼의 기기 간 데이터 수집·연동 구조와 사용자 접점 프로세스 분석 및 발표 수행",
+          "정보시스템의 구조화 원리를 개인 브랜딩에 적용하여 외부 프레임워크 없이 HTML, CSS, JavaScript 단일 파일(index.html) 구조로 본 포트폴리오 사이트 직접 설계 및 코딩",
+          "PC 및 모바일 반응형 레이아웃과 모달·메뉴 인터랙션을 구현하여 가독성과 접근성 확보"
+        ],
+        result: "경영정보시스템 이론을 단순 분석에 그치지 않고 실제 동작하는 웹 결과물로 구현하며 디지털 데이터 구조화 역량을 입증했습니다.",
+        footnote: "※ 본 항목은 가톨릭대학교 경영정보론 수업에서 실제로 수행한 발표 및 웹 제작 이력입니다."
+      },
+      {
+        title: "제조업 매출채권 대손충당금 추정 및 K-IFRS 제1109호 검증 시뮬레이션 [가상 프로젝트]",
+        overview: "삼일회계법인 감사 본부 직무 역량을 보여주기 위해 구성한 가상 케이스 스터디로, 중견 제조기업의 매출채권 연령분석 및 기대신용손실(ECL) 추정 과정을 검증하는 시나리오입니다.",
+        tasks: [
+          "거래처별 매출채권 연령구간(정상, 30일 경과, 60일 경과, 90일 초과) 기초 데이터 재집계 및 수식 오류 점검",
+          "과거 3개년 대손경험률 산출 근거와 전진적 경제지표 반영 논리의 일관성 검토",
+          "감사조서 형식에 맞춘 이슈 요약표(Summary of Audit Differences) 및 질문서(PBC List) 초안 작성"
+        ],
+        result: "기준서(K-IFRS 제1109호) 문단과 실제 계정 잔액 간의 연결 구조를 명확히 문서화하여 감사 논리 전개 방식을 훈련했습니다.",
+        footnote: "※ 본 프로젝트는 포트폴리오 구성을 위해 설정된 가상 시뮬레이션 사례입니다."
+      },
+      {
+        title: "원가·매입채무 월차 결산 대사(Reconciliation) 체크리스트 및 오류 탐지 모델 [가상 프로젝트]",
+        overview: "산업용 가스·소재 분야 기업의 월말 결산 환경을 가정하여, 매입 원장과 전자세금계산서·입고 내역 간의 차이를 조기에 식별하는 내부통제 체크리스트를 설계한 가상 프로젝트입니다.",
+        tasks: [
+          "입고 기준 매입액과 세금계산서 발행 시점 차이로 발생하는 미착품·미지급금 계정 대사 기준 수립",
+          "중복 전표 입력, 부가가치세 과세·면세 구분 오류, 거래처 코드 오기입을 탐지하는 5단계 검증 항목 구성",
+          "결산 마감 D-3부터 D+2까지의 일자별 체크리스트 및 증빙 편철 표준안 마련"
+        ],
+        result: "결산 프로세스의 병목 구간을 사전에 통제하여 재무제표의 신뢰성과 마감 적시성을 동시에 높이는 구조를 설계했습니다.",
+        footnote: "※ 본 프로젝트는 포트폴리오 구성을 위해 설정된 가상 시뮬레이션 사례입니다."
+      }
+    ];
+
+    const projectModal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalFootnote = document.getElementById("modalFootnote");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const detailButtons = document.querySelectorAll(".project-detail-btn");
+    let lastFocusedButton = null;
+
+    function openProjectModal(index) {
+      const data = projectDetails[index];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = `
+        <div>
+          <span class="modal-section-label">1. 프로젝트 개요</span>
+          <p>${data.overview}</p>
+        </div>
+        <div>
+          <span class="modal-section-label">2. 주요 수행 내용</span>
+          <ul class="modal-list">
+            ${data.tasks.map(function (task) { return "<li>" + task + "</li>"; }).join("")}
+          </ul>
+        </div>
+        <div>
+          <span class="modal-section-label">3. 핵심 인사이트 및 성과</span>
+          <p>${data.result}</p>
+        </div>
+      `;
+      modalFootnote.textContent = data.footnote;
+
+      projectModal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      modalCloseBtn.focus();
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lastFocusedButton) {
+        lastFocusedButton.focus();
+      }
+    }
+
+    detailButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lastFocusedButton = btn;
+        const idx = Number(btn.getAttribute("data-project"));
+        openProjectModal(idx);
+      });
+    });
+
+    modalCloseBtn.addEventListener("click", closeProjectModal);
+
+    projectModal.addEventListener("click", function (event) {
+      if (event.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && projectModal.classList.contains("is-open")) {
+        closeProjectModal();
+      }
+    });
+
+    // 4. 이메일 복사 기능
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const emailAddress = document.getElementById("emailAddress").textContent.trim();
+    const copyStatus = document.getElementById("copyStatus");
+
+    copyEmailBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(emailAddress).then(function () {
+          copyStatus.textContent = "이메일 주소(krh061203@gmail.com)가 클립보드에 복사되었습니다.";
+        }).catch(function () {
+          copyStatus.textContent = "복사에 실패했습니다. 직접 선택하여 복사해 주세요: " + emailAddress;
+        });
+      } else {
+        const tempInput = document.createElement("input");
+        tempInput.value = emailAddress;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = "이메일 주소(krh061203@gmail.com)가 복사되었습니다.";
+      }
+    });
+
+    // 5. 문의 폼 가상 전송 처리
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      formFeedback.textContent = name + "님의 메시지가 정상적으로 접수되었습니다. (시연용 가상 전송 완료 · 실제 메일은 krh061203@gmail.com으로 발송해 주세요.)";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
