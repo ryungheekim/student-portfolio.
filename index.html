@@ -53,6 +53,15 @@
       background: none;
     }
 
+    /* 키보드 접근성 포커스 스타일 */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2.5px solid var(--accent-black);
+      outline-offset: 2px;
+    }
+
     /* 상단 고지 배너 */
     .notice-banner {
       background-color: var(--accent-black);
@@ -62,6 +71,7 @@
       text-align: center;
       letter-spacing: -0.01em;
       border-bottom: 1px solid var(--border-strong);
+      word-break: keep-all;
     }
 
     .notice-banner strong {
@@ -182,10 +192,15 @@
     section {
       padding: 72px 0;
       border-bottom: 1px solid var(--border-light);
+      scroll-margin-top: 76px;
     }
 
     section:last-of-type {
       border-bottom: none;
+    }
+
+    #about {
+      padding-top: 56px;
     }
 
     .section-header {
@@ -225,6 +240,7 @@
       vertical-align: middle;
       margin-left: 6px;
       line-height: 1.35;
+      white-space: nowrap;
     }
 
     .status-tag.confirmed {
@@ -259,21 +275,29 @@
     }
 
     .hero-kicker {
-      display: inline-block;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border: 1.5px solid var(--border-strong);
       margin-bottom: 18px;
       letter-spacing: 0.02em;
     }
 
+    .hero-kicker .status-tag {
+      margin-left: 0;
+    }
+
     .hero-title {
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.3;
       letter-spacing: -0.03em;
       margin-bottom: 18px;
+      word-break: keep-all;
     }
 
     .hero-lead {
@@ -308,6 +332,7 @@
     .meta-value {
       font-weight: 700;
       color: var(--text-primary);
+      word-break: keep-all;
     }
 
     .hero-actions {
@@ -415,60 +440,66 @@
     .project-card {
       border: 1.5px solid var(--border-strong);
       background-color: var(--bg-primary);
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
     }
 
     .project-top {
-      margin-bottom: 20px;
+      margin-bottom: 4px;
     }
 
     .project-category {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .project-category .status-tag {
+      margin-left: 0;
     }
 
     .project-title {
       font-size: 1.18rem;
       font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 10px;
+      line-height: 1.4;
+      margin-bottom: 12px;
       word-break: keep-all;
     }
 
     .project-summary {
       font-size: 0.9rem;
+      line-height: 1.65;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       word-break: keep-all;
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       list-style: none;
     }
 
     .tag-list li {
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 9px;
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-light);
     }
 
     .project-detail-btn {
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border: 1.5px solid var(--border-strong);
       background-color: var(--accent-white);
       color: var(--accent-black);
@@ -501,6 +532,7 @@
       margin-bottom: 14px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-light);
+      word-break: keep-all;
     }
 
     .skill-list {
@@ -560,6 +592,7 @@
       font-size: 1.06rem;
       font-weight: 800;
       margin-bottom: 8px;
+      word-break: keep-all;
     }
 
     .timeline-desc {
@@ -681,6 +714,7 @@
       color: #d4d4d4;
       font-size: 0.8rem;
       line-height: 1.5;
+      word-break: keep-all;
     }
 
     /* 상세보기 모달 */
@@ -724,6 +758,7 @@
       font-size: 1.3rem;
       font-weight: 800;
       line-height: 1.35;
+      word-break: keep-all;
     }
 
     .modal-close {
@@ -771,6 +806,7 @@
       border-top: 1px solid var(--border-light);
       font-size: 0.78rem;
       color: var(--text-muted);
+      word-break: keep-all;
     }
 
     /* 반응형 (태블릿 및 모바일) */
@@ -793,6 +829,7 @@
 
       .project-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
       }
 
       .skills-grid {
@@ -819,7 +856,7 @@
       }
 
       .hero-title {
-        font-size: 1.85rem;
+        font-size: 1.75rem;
       }
 
       .hero-meta-grid {
@@ -828,6 +865,160 @@
 
       section {
         padding: 52px 0;
+      }
+    }
+
+    /* 화면폭 600px 이하 모바일 가독성 및 여백 최적화 */
+    @media (max-width: 600px) {
+      .notice-banner {
+        font-size: 0.75rem;
+        padding: 8px 14px;
+        line-height: 1.45;
+      }
+
+      .nav-container {
+        padding: 0 18px;
+        height: 60px;
+      }
+
+      .brand-name {
+        font-size: 1.02rem;
+      }
+
+      .brand-sub {
+        font-size: 0.66rem;
+      }
+
+      main {
+        padding: 0 18px;
+      }
+
+      #about {
+        padding-top: 32px;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      .hero-kicker {
+        font-size: 0.74rem;
+        padding: 4px 8px;
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-size: 1.38rem;
+        line-height: 1.38;
+        letter-spacing: -0.025em;
+        margin-bottom: 14px;
+      }
+
+      .hero-lead {
+        font-size: 0.9rem;
+        line-height: 1.62;
+        margin-bottom: 20px;
+      }
+
+      .hero-meta-grid {
+        padding: 14px;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .meta-item {
+        font-size: 0.84rem;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        flex: 1 1 auto;
+        padding: 11px 14px;
+        font-size: 0.85rem;
+      }
+
+      .section-header {
+        margin-bottom: 26px;
+        padding-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 1.38rem;
+      }
+
+      .section-eng {
+        font-size: 0.75rem;
+      }
+
+      /* 모바일 프로젝트 카드 테두리와 텍스트 간 여백 확보 */
+      .project-card {
+        padding: 24px 22px;
+        gap: 20px;
+      }
+
+      .project-category {
+        font-size: 0.74rem;
+        margin-bottom: 10px;
+      }
+
+      .project-title {
+        font-size: 1.05rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+
+      .project-summary {
+        font-size: 0.86rem;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+
+      .tag-list {
+        gap: 6px;
+      }
+
+      .tag-list li {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+      }
+
+      .project-detail-btn {
+        padding: 11px 12px;
+        font-size: 0.84rem;
+      }
+
+      .skill-box,
+      .timeline-item,
+      .contact-info-box,
+      .contact-form {
+        padding: 20px 18px;
+      }
+
+      .skill-box-title,
+      .timeline-role {
+        font-size: 0.98rem;
+      }
+
+      .skill-list li,
+      .timeline-desc {
+        font-size: 0.85rem;
+      }
+
+      .status-tag {
+        font-size: 0.68rem;
+        padding: 2px 6px;
+      }
+
+      .modal-dialog {
+        padding: 22px 18px;
+      }
+
+      .modal-title {
+        font-size: 1.1rem;
       }
     }
   </style>
@@ -897,10 +1088,10 @@
             </div>
             <div class="meta-item">
               <span class="meta-label">자격증 목표</span>
-              <span class="meta-value">재경관리사 (2026.12 취득 목표) <span class="status-tag confirmed">확정 예정</span></span>
+              <span class="meta-value">재경관리사 (2026.12 목표) <span class="status-tag confirmed">확정 예정</span></span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">예정 인턴십 / 수험</span>
+              <span class="meta-label">예정 인턴십</span>
               <span class="meta-value">NSMK 인턴 (2027.01-02) <span class="status-tag confirmed">확정 예정</span></span>
             </div>
           </div>
@@ -1239,22 +1430,32 @@
   </div>
 
   <script>
-    // 1. 모바일 메뉴 토글
+    // 1. 모바일 메뉴 토글 및 키보드 제어
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+    function closeMobileMenu(returnFocus) {
+      mobileMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "메뉴 열기");
+      if (returnFocus) {
+        menuToggle.focus();
+      }
+    }
 
     menuToggle.addEventListener("click", function () {
       const isOpen = mobileMenu.classList.toggle("is-open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+      if (isOpen && mobileNavLinks.length > 0) {
+        mobileNavLinks[0].focus();
+      }
     });
 
     mobileNavLinks.forEach(function (link) {
       link.addEventListener("click", function () {
-        mobileMenu.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "메뉴 열기");
+        closeMobileMenu(false);
       });
     });
 
@@ -1270,7 +1471,6 @@
       let isMotionEnabled = !reducedMotionQuery.matches;
       let rafId = null;
 
-      // 목표값 및 현재 보간값
       let targetMouseX = 0;
       let targetMouseY = 0;
       let currentMouseX = 0;
@@ -1288,7 +1488,6 @@
         sceneEl.style.transform = "translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)";
       }
 
-      // 스크롤에 따른 최대 20px 상단 이동 계산
       function updateScrollTarget() {
         const scrollTop = window.scrollY || window.pageYOffset || 0;
         const maxScrollRange = 500;
@@ -1296,14 +1495,12 @@
         targetScrollY = -20 * ratio;
       }
 
-      // PC 정밀 포인터 마우스 추적 (모바일 터치 제외)
       function handlePointerMove(event) {
         if (!isMotionEnabled || !finePointerQuery.matches) return;
         const rect = sceneEl.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
 
-        // 중심 기준 -1 ~ +1 범위로 정규화
         const normX = Math.max(-1, Math.min(1, (event.clientX - centerX) / (window.innerWidth * 0.45)));
         const normY = Math.max(-1, Math.min(1, (event.clientY - centerY) / (window.innerHeight * 0.45)));
 
@@ -1322,17 +1519,14 @@
           return;
         }
 
-        // 약 7초(7000ms) 주기 위아래 ±5px 부유 계산
         const floatPeriod = 7000;
         const floatY = Math.sin((timestamp / floatPeriod) * Math.PI * 2) * 5;
 
-        // 부드러운 감쇠 보간 (lerp)
         currentMouseX += (targetMouseX - currentMouseX) * 0.08;
         currentMouseY += (targetMouseY - currentMouseY) * 0.08;
         currentScrollY += (targetScrollY - currentScrollY) * 0.1;
 
         const isDesktopPointer = finePointerQuery.matches;
-        // PC에서만 미세 이동(최대 ±8px) 및 최대 4도 기울기 제한
         const moveX = isDesktopPointer ? currentMouseX * 8 : 0;
         const moveY = floatY + currentScrollY + (isDesktopPointer ? currentMouseY * 6 : 0);
         const rotateY = isDesktopPointer ? Math.max(-4, Math.min(4, currentMouseX * 4)) : 0;
@@ -1368,7 +1562,6 @@
         }
       }
 
-      // 사용자 수동 토글 버튼
       toggleBtn.addEventListener("click", function () {
         isMotionEnabled = !isMotionEnabled;
         updateToggleButtonUI();
@@ -1379,7 +1572,6 @@
         }
       });
 
-      // OS 환경설정(prefers-reduced-motion) 변경 대응
       reducedMotionQuery.addEventListener("change", function (event) {
         isMotionEnabled = !event.matches;
         updateToggleButtonUI();
@@ -1390,7 +1582,6 @@
         }
       });
 
-      // 숨겨진 탭에서는 애니메이션 일시정지, 복귀 시 재개
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) {
           stopLoop(false);
@@ -1509,8 +1700,12 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && projectModal.classList.contains("is-open")) {
-        closeProjectModal();
+      if (event.key === "Escape") {
+        if (projectModal.classList.contains("is-open")) {
+          closeProjectModal();
+        } else if (mobileMenu.classList.contains("is-open")) {
+          closeMobileMenu(true);
+        }
       }
     });
 
